@@ -47,7 +47,7 @@ for (i=0; i<selectablePerksCount; i++)
 DWORD unused;  // for backward compatibility with 3.3-
 DWORD arraysCount;
 for (i=0; i<arraysCount; i++)
-    TArray array; 
+    TArray2 array; 
 
 // NEW arrays:
 typedef struct {
@@ -63,8 +63,8 @@ typedef struct {
 } TElement2;
 
 typedef struct {
-	DWORD hash;
-    DWORD _unused;
+    //DWORD hash;
+    //DWORD _unused;
     DWORD flags;
     DWORD size;
     if (flags & 1) {
