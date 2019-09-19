@@ -85,6 +85,8 @@ if (!FEof()) {
         TArray2 array;
 }
 
+typedef enum <DWORD> {_NONE = 0 , _INT = 1, _FLOAT = 2, _STR = 3} TDataType;
+
 ////////////// OLD arrays format ////////////////////
 typedef struct {
     if (dataType[j] == _FLOAT) {
@@ -98,7 +100,6 @@ typedef struct {
     }
 } TElement;
 
-typedef enum <DWORD> {_NONE = 0 , _INT = 1, _FLOAT = 2, _STR = 3} TDataType;
 typedef struct {
 	DWORD id;
 	DWORD len;
