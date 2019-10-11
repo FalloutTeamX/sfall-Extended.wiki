@@ -2,7 +2,6 @@
 // Sfall Savegame sfallgv.sav
 
 LittleEndian();
-local int i, j;
 
 typedef struct {
     union {
@@ -16,7 +15,7 @@ typedef struct {
     int unused;
 } TGlobal;
 
-DWORD globalsCount;
+DWORD globalsCount; // начало файла
 for (i=0; i<globalsCount; i++) TGlobal gvar;
 
 DWORD uniqueID;
