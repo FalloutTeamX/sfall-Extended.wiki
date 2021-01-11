@@ -1,4 +1,5 @@
 ## sfallgv.sav
+Структура файла.
 ```c++
 // Sfall Savegame sfallgv.sav
 
