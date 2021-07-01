@@ -162,12 +162,12 @@ ___
 ## ФУНКЦИИ МАССИВОВ
 
 #### `int create_array(int size, int flags)`
-- creates permanent array (but not "saved")
-- if `size is >= 0`, creates list with given size
-- if `size == -1`, creates map (associative array)
-- if `size == -1` and `flags == 2`, creates a "lookup" map (associative array) in which the values of existing keys are read-only and can't be updated. This type of array allows you to store a zero (0) key value.
-  * NOTE: in earlier versions (up to 4.1.3/3.8.13) the second argument is not used, just use 0
-- returns **arrayID** (valid until array is deleted)
+- создает постоянный массив (не **Saved**)
+- если аргумент `size` больше или равен 0, то это создает список заданного размера
+- если аргумент `size` равен -1, то это создает карту (ассоциативный массив)
+- если аргумент `size` равен -1 а в аргумент `flags` передается 2, то это создает **lookup** карту (ассоциативный массив), в котором значения существующих ключей доступны только для чтения и не могут быть обновлены. Только этот тип массива позволяет хранить ноль (0) в значение ключа.
+_ПРИМЕЧАНИЕ:_ в более ранних версиях (до 4.1.3/3.8.13) аргумент `flags` не используется, просто используйте 0
+- Возвращает идентификатор созданного массива **arrayID** (действует до тех пор, пока массив не будет удален)
 
 
 #### `int temp_array(int size, int flags)`
