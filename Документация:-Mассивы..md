@@ -1,4 +1,4 @@
-## МАССИВЫ
+# МАССИВ
 
 Sfall вводит новый метод хранения переменных - массивы.
 
@@ -159,7 +159,7 @@ ___
 ```
 
 ___
-### ARRAY OPERATORS REFERENCE
+## ФУНКЦИИ МАССИВОВ
 
 #### `int create_array(int size, int flags)`
 - creates permanent array (but not "saved")
@@ -245,12 +245,13 @@ use macros `sort_array`, `sort_array_reverse`, `reverse_array`, `shuffle_array` 
 _*mixed - means any type_
 
 ___
-## BACKWARD COMPATIBILITY NOTES
+## ПРИМЕЧАНИЯ ПО ОБРАТНОЙ СОВМЕСТИМОСТИ
 
-For those who used arrays in their mods before sfall 3.4:
+Для тех, кто использовал массивы в своих модах до sfall 3.4:
 
-1. There is an INI parameter **ArraysBehavior** in **Misc** section of "ddraw.ini". If set to 0, all scripts which used sfall arrays before should work. This basically changes that `create_array` will create permanent arrays which are "saved" by default and their ID is also permanent. It is 1 by default.
+1. Существует INI параметр **ArraysBehavior** в **Misc** разделе файла "ddraw.ini". Если его значение установлено в 0, то все сценарии, которые ранее использовали массивы sfall, должны работать. Это в основном меняет то, что `create_array` создает постоянные массивы, которые "сохраняются" по умолчанию, и их идентификатор также является постоянным. По умолчанию этот параметр равен 1.
 
-2. How savegame compatibility is handled?. Saved arrays are stored in sfallgv.sav file (in savegame) in new (more flexible) format, just after the old arrays. So basically, when you load older savegame, sfall will load arrays from old format and save them to new format on next game save. If you load savegame made with sfall 3.4 using sfall 3.3 (for example), game shouldn't crash, but all arrays will be lost.
+2. Как обрабатывается совместимость с сохраненными играми?.<br>
+Сохраненные массивы хранятся в файле **sfallgv.sav** (в сохраненной игре) в новом (более гибком) формате сразу после старых массивов. Таким образом, в принципе, когда вы загружаете старую сохраненную игру, sfall загрузит массивы из старого формата и сохранит их в новом формате при следующем сохранении игры. Если вы загрузите сохраненную игру, созданную с помощью sfall 3.4, используя sfall 3.3 (например), игра не должна завершиться сбоем, но все массивы будут потеряны.
 
-3. Previously you had to specify size in bytes for array elements. This parameter is now ignored and you can store strings of arbitrary length in arrays.
+3. Ранее вам приходилось указывать размер в байтах для элементов массива. Этот параметр теперь игнорируется, и вы можете хранить строки произвольной длины в массивах.
