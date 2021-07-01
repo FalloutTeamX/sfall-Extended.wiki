@@ -162,35 +162,35 @@ ___
 ## ФУНКЦИИ МАССИВОВ
 
 #### `int create_array(int size, int flags)`
-- создает постоянный массив (не **Saved**)
+- создает постоянный массив (тип **Permanent**)
 - если аргумент `size` больше или равен 0, то это создает список заданного размера
 - если аргумент `size` равен -1, то это создает карту (ассоциативный массив)
-- если аргумент `size` равен -1 а в аргумент `flags` передается 2, то это создает **lookup** карту (ассоциативный массив), в котором значения существующих ключей доступны только для чтения и не могут быть обновлены. Только этот тип массива позволяет хранить ноль (0) в значение ключа.
-_ПРИМЕЧАНИЕ:_ в более ранних версиях (до 4.1.3/3.8.13) аргумент `flags` не используется, просто используйте 0
+- если аргумент `size` равен -1 а в аргумент `flags` передается 2, то это создает **lookup** карту (ассоциативный массив), в котором значения существующих ключей доступны только для чтения и не могут быть обновлены. Только этот тип массива позволяет хранить ноль (0) в значение ключа.<br>
+__ПРИМЕЧАНИЕ:__ в более ранних версиях (до 4.1.3/3.8.13) аргумент `flags` не используется, просто используйте 0
 - Возвращает идентификатор созданного массива **arrayID** (действует до тех пор, пока массив не будет удален)
 
 
 #### `int temp_array(int size, int flags)`
-- works exactly like `create_array`, only created array becomes "temporary"
+- работает точно так же, как функция `create_array`, только создает временный массив (тип **Temporary**)
 
 
 #### `void fix_array(int arrayID)`
-- changes "temporary" array into "permanent" ("permanent" arrays are not automatically saved into savegames)
+- изменяет **Temporary** массив на **Permanent** массив (постоянные массивы автоматически не сохраняются в сохраненных играх)
 
 
 #### `void set_array(int arrayID, mixed key, mixed value)`
-- sets array value
-- if used on list, "key" must be numeric and within valid index range (0..size-1)
-- if used on map, key can be of any type
-- to "unset" a value from map, just set it to zero (0).
-  * NOTE: to add a value of 0 for the key, use the float value of 0.0
-- this works exactly like statement: `arrayID[key] := value;`
+- устанавливает значение для элемента массива
+- если используется массив типа **List**, то аргумент `key` должен быть числовым и находиться в допустимом диапазоне индексов `(0..size-1)`
+- если используется массив типа **Maps**, в этом случае аргумент `key` может быть любого типа
+- чтобы "снять" значение с карты, просто установите для ключа его значение равным нулю<br>
+  __ПРИМЕЧАНИЕ:__ чтобы установить для ключа значение 0, используйте значение 0.0 с плавающей точкой (тип `float`) 
+- это работает точно так же, как оператор: `arrayID[key] := value;`
 
 
 #### `mixed get_array(int arrayID, mixed key)`
-- returns array value by key or index
-- if key doesn't exist or index is not in valid range, returns 0
-- works exactly like expression: `(arrayID[key])`
+- возвращает значение массива по ключу или индексу
+- если ключ не существует или индекс не находится в допустимом диапазоне, возвращается 0
+- работает точно так же, как выражение: `value := arrayID[key];`
 
 
 #### `void resize_array(int arrayID, int size)`
