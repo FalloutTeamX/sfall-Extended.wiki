@@ -38,32 +38,32 @@ _Пример:_
       - чтобы присвоить значение элементу списка по определенному индексу, необходимо для сначала изменить размер массива, чтобы список содержал этот индекс  
         например, если список имеет размер 3 (индексы от 0 до 2), вы не можете присвоить значение по индексу 4, если сначала не измените размер списка на 5
 
-2. **Maps** (или ассоциативные массивы) - содержат наборы пар **key=>value**, где все элементы (значения) доступны с помощью соответствующих ключей.
+2. **Maps** - ассоциативные массивы содержат наборы пар **key=>value**, где все элементы (значения) доступны с помощью соответствующих ключей.
 
-    Отличия от списка (list):
+    Отличия Maps (карт) от List (списка):
     - ассоциативные массивы не имеют определенного размера (для присвоения значений вам не нужно изменять размер массива)
     - ключи, как и значения, могут быть любого типа (но избегайте использования -1 в качестве ключей массива, иначе вы не сможете надежно использовать некоторые функции)
 
 Оба типа массива имеют свои плюсы и минусы и подходят для решения различных задач.
 
 ___
-### ARRAYS SYNTAX
+### СИНТАКСИС МАССИВОВ
 
-Basically arrays are implemented using number of new operators (scripting functions). But for ease of use, there are some new syntax elements:
+В основном массивы реализуются с использованием ряда новых операторов (функций сценариев). Но для удобства использования есть некоторые новые элементы синтаксиса:
 
-1. Accessing elements. Use square brackets:
+1. Доступ к элементам. Используйте квадратные скобки:
 ```js
     display_msg(arr[5]);
     mymap["price"] := 515.23;
 ```
 
-2. Alternative accessing for maps. Use dot:
+2. Альтернативный доступ к картам. Используйте точку:
 ```js
     display_msg(mymap.name);
     mymap.price := 232.23;
 ```
 
-3. Array expressions. Create and fill arrays with just one expression:
+3. Выражения массива. Создавайте и заполняйте массивы просто используя одно выражение:
 ```js
     // create list with 5 values
     [5, 777, 0, 3.14, "Cool Value"]
@@ -72,34 +72,34 @@ Basically arrays are implemented using number of new operators (scripting functi
     {5: "Five", "health": 50, "speed": 0.252}
 ```
 __NOTES:__
-make sure to call `fix_array` if you want new array to be available in the next frame or `save_array` if you want to use it for a longer period (see next section for details)
+Обязательно вызовите `fix_array`, если вы хотите, чтобы новый массив был доступен в следующем фрейме выполнения сценария, или `save_array`, если вы хотите использовать его в течение более длительного периода (подробнее см. следующий раздел).
 
-4. Iterating in loop. Use `foreach` key word like this:
+4. Перебор элементов массива в цикле. Используйте ключевое слово `foreach` следующим образом:
 ```js
     foreach (item in myarray) begin
-        // this block is executed for each array element, where "item" contains current value on each step
+        // этот блок выполняется для каждого элемента массива, где "item" содержит текущее значение на каждом шаге итерации
     end
 
-    // alternative syntax:
+    // альтернативный синтаксис:
     foreach (key: item in myarray) begin
-        // "key" will contain current key (or numeric index, for lists)
+        // "key" будет содержать текущий ключ (или числовой индекс, для списков)
     end
 ```
 
-See: **sslc_readme.txt** file for full information on new SSL syntax features.
+См.: **sslc_readme.txt** файл для получения полной информации о новых функциях синтаксиса SSL.
 
 ___
-### STORING ARRAYS
+### ХРАНЕНИЕ МАССИВОВ
 
-A part from lists/maps arrays are divided by how they are stored.
-There a 3 types of arrays:
+Часть массивов списков и карт разделена по способу их хранения.
 
-* **Temporary**. They are created using `temp_array` function or when using array expressions. Arrays of this type are auto-deleted at the end of the frame. So, for example, if you have a global script which runs at regular intervals, where you create `temp_array`, it will not be available next time your global script is executed.
+Существует 3 типа массивов:
+* **Temporary**: Они создаются с помощью функции `temp_array` или при использовании выражений массива. Массивы этого типа автоматически удаляются в конце кадра выполнения сценария. Так, например, если у вас есть глобальный сценарий, который выполняется через регулярные промежутки времени, где вы создаете `temp_array`, то массив не будет доступен при следующем выполнении вашего глобального сценария.
 
-* **Permanent**. They are created using `create_array` function or `fix_array` (from pre-existing temporary array). This type of arrays are always available (by their ID) until you start a new game or load a saved game (at which point they are deleted).
+* **Permanent**: Они создаются с помощью функций `create_array` или `fix_array` (из уже существующего временного массива). Массивы этого типа всегда доступны (по их идентификатору) до тех пор, пока вы не начнете новую игру или не загрузите сохраненную игру (после чего они будут удалены).
 
-* **Saved**. If you want your array to really stay for a while, use function `save_array` to make any array "saved". However, they are, like permanent arrays, "deleted" from memory when loading game. In order to use them properly, you must load them from the savegame using `load_array` whenever you want to use them.
-    _Example:_
+* **Saved**: Если вы хотите, чтобы ваш массив действительно оставался на некоторое время, используйте функцию `save_array`, чтобы сделать любой массив "сохраняемым". Однако они, как и постоянные массивы, "удаляются" из памяти при загрузке игры. Чтобы правильно их использовать, вы должны загружать их из сохраненной игры с помощью "load_array" всякий раз, когда вы хотите их использовать.<br>
+    _Пример:_
     ```js
     variable savedArray;
     procedure start begin
@@ -113,9 +113,9 @@ There a 3 types of arrays:
     end
     ```
 ___
-### PRACTICAL EXAMPLES
+### ПРАКТИЧЕСКИЕ ПРИМЕРЫ
 
-**Use arrays to implement variable-argument procedures:**
+**Используйте массивы для реализации процедур с переменными аргументами:**
 ```js
     // define it
     procedure give_item(variable critter, variable pidList) begin
@@ -128,7 +128,7 @@ ___
     call give_item(dude_obj, {PID_SHOTGUN: 1, PID_SHOTGUN_SHELLS: 4, PID_STIMPAK: 3});
 ```
 
-**Create arrays of objects (maps) for advanced scripting:**
+**Создание массивов объектов (карт) для продвинутого скриптинга:**
 ```js
     variable traps;
     procedure init_traps begin
@@ -139,7 +139,7 @@ ___
             save_array("traps", traps);
         end
         foreach k: v in traps begin
-            traps[k] := load_array("trap_"+k); // each object is stored separately
+            traps[k] := load_array("trap_"+k); // каждый объект хранится отдельно
         end
     end
 
